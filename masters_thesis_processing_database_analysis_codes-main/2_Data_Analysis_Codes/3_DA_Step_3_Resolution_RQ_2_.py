@@ -58,11 +58,11 @@ OUT_DIR = Path(
     r"\7_Data_Analysis\Step3_1"
 )
 FIG_DIR      = OUT_DIR / "figures"
-FIG_MAIN_DIR = FIG_DIR / "main"       # [v4-MAIN1] Main chapter figures (max 2)
-FIG_APP_DIR  = FIG_DIR / "appendix"   # [v4-MAIN1] Appendix figures
+FIG_MAIN_DIR = FIG_DIR / "main"       # Main chapter figures (max 2)
+FIG_APP_DIR  = FIG_DIR / "appendix"   #  Appendix figures
 TAB_DIR      = OUT_DIR / "tables"
-TAB_MAIN_DIR = TAB_DIR / "main"       # [v4-MAIN2] Condensed thesis-body tables
-TAB_APP_DIR  = TAB_DIR / "appendix"   # [v4-MAIN2] Full-detail appendix CSVs
+TAB_MAIN_DIR = TAB_DIR / "main"       # Condensed thesis-body tables
+TAB_APP_DIR  = TAB_DIR / "appendix"   #  Full-detail appendix CSVs
 REP_DIR      = OUT_DIR / "reports"
 
 for _d in [FIG_MAIN_DIR, FIG_APP_DIR, TAB_MAIN_DIR, TAB_APP_DIR, REP_DIR]:
@@ -94,7 +94,7 @@ RES_GLOBAL_FB  = [5.0, 10.0]
 RES_SUBPIXEL   = [15.0, 20.0, 25.0, 30.0, 50.0, 60.0, 75.0, 100.0]
 ALL_RES        = sorted(RES_RING_VALID + RES_GLOBAL_FB + RES_SUBPIXEL)
 
-# anomaly detection up to 10m; global BG valid there, ring is not [v3-FIX2]
+# anomaly detection up to 10m; global BG valid there, ring is not 
 RES_ANOMALY    = RES_RING_VALID + RES_GLOBAL_FB   # [0.10, 1.0, 2.5, 5.0, 10.0]
 
 # pixel adequacy threshold: >=9 pixels (3x3 kernel) [v3-FIX1]
@@ -114,7 +114,7 @@ plt.rcParams.update({
     "figure.dpi": 150, "savefig.dpi": 300,
     "font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10,
     "legend.fontsize": 9,
-    # constrained_layout not set globally - handled per figure [v3-FIX4, S3v2-D4]
+    # constrained_layout not set globally - handled per figure 
     "axes.spines.top": False, "axes.spines.right": False,
 })
 
@@ -503,7 +503,7 @@ fig.suptitle(
     "(Corrects pooled-threshold bias; small/medium and large bomas analysed separately)",
     fontsize=11,
 )
-fig.subplots_adjust(top=0.86)   # [v5-FIX2] push axes down to clear two-line suptitle
+fig.subplots_adjust(top=0.86)   #  push axes down to clear two-line suptitle
 
 # left: ROC curves, pooled vs per-size
 ax = axes[0]
@@ -569,7 +569,7 @@ log.info("\n" + "=" * 60)
 log.info("PART A: Detection Probability - Three Metrics")
 log.info("=" * 60)
 
-# detection flags per metric per resolution [S3v2-D2]
+# detection flags per metric per resolution 
 
 mask_ring   = df_good_all["spatial_resolution_m"].isin(RES_RING_VALID)
 mask_global = df_good_all["spatial_resolution_m"].isin(RES_GLOBAL_FB)
@@ -591,7 +591,7 @@ for key in METRICS:
         df_good_all.loc[mask_global, det_col] = (
             df_good_all.loc[mask_global, col] >= thr).astype(float)
 
-# per-size detection flag for global BG using size-appropriate thresholds [S3-I1]
+# per-size detection flag for global BG using size-appropriate thresholds 
 df_good_all["detected_global_persize"] = np.nan
 for size, size_thr in thresholds_global_persize.items():
     size_mask_ring   = mask_ring   & (df_good_all["Boma_Size_Category"] == size)
@@ -804,7 +804,7 @@ log.info("  [v3-FIX2] Extended from <=2.5m to <=10m using global BG features")
 log.info("  Rationale: dT_median_global valid at all resolutions;")
 log.info("  at >=15m bomas are sub-pixel (n_boma_pixels->0) - no valid signal.")
 
-# aggregate to one row per (mission x boma x resolution) [S3v2-D3]
+# aggregate to one row per (mission x boma x resolution) 
 AGG_FEATURES = {
     "dT_median_49m":    "median",
     "dT_median_98m":    "median",
@@ -818,7 +818,7 @@ AGG_FEATURES = {
     "Animal_Density_Category":"first",
 }
 
-# aggregate across RES_ANOMALY (up to 10m) [v3-FIX2]
+# aggregate across RES_ANOMALY (up to 10m) 
 df_agg = (
     df_good_all[df_good_all["spatial_resolution_m"].isin(RES_ANOMALY)]
     .groupby(["flight_stem", "boma_id", "spatial_resolution_m"], observed=True)
@@ -826,7 +826,7 @@ df_agg = (
     .reset_index()
 )
 
-# features: ring+global at <=2.5m, global-only at 5-10m [v3-FIX2]
+# features: ring+global at <=2.5m, global-only at 5-10m 
 FEATURE_SETS_BY_RES = {
     0.10: {
         "3-feature (v1)": ["dT_median_49m", "SNR_median_49m", "n_boma_pixels"],
@@ -1153,7 +1153,7 @@ for ax, size in zip(axes, SIZE_ORDER):
                 transform=ax.transAxes, fontsize=7, color="#888888",
                 va="bottom", style="italic")
 
-save_fig_main(fig, "S3_04_degradation_three_metrics.png")   # [v4-MAIN1] -> figures/main/
+save_fig_main(fig, "S3_04_degradation_three_metrics.png")   # figures/main/
 
 
 
