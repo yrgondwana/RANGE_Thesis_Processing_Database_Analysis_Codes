@@ -1,5 +1,9 @@
 # RANGE_Thesis_Processing_Database_Analysis_Codes
-Data Pre-Processing and Analysis Codes from Master's Thesis (RANGE project, Kenya)
+The folder named "1_Data_Pre_Processing_Codes" contains all codes used for processing 
+Native UAV thermal imagery into 216,000 downsampled rasters between 1 to 100 m resolution.
 
-Codes will be shared once the project's and data-sharing requirements are met, following no-objection from the project this research was part of and publication of the related manuscript. In the meantime, an overview of thesis research is available on the portfolio:
-https://sites.google.com/view/yatharthrgondwana/Current-Research
+The folder named "2_Data_Analysis_Codes" contains all codes used to deduce findings from 
+the 216,000 downsampled rasters to address the research questions.
+
+An overview of thesis research is also available on the portfolio:
+https://sites.google.com/view/yatharthrgondwana/Current-Research 
