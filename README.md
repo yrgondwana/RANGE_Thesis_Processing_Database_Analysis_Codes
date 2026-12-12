@@ -7,3 +7,5 @@ the 216,000 downsampled rasters to address the research questions.
 
 An overview of thesis research is also available on the portfolio:
 https://sites.google.com/view/yatharthrgondwana/Current-Research 
+
+Info about RANGE Project: https://www.utwente.nl/en/itc/about-itc/scientific-departments/environmental-resources/x/RANGE/RANGE_Background/
